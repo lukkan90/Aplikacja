@@ -10,15 +10,18 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.util.Optional;
 
 @WebServlet(name ="Hello",urlPatterns ={"/api/*"} )
 public class HelloServlet extends HttpServlet {
+    private static final String NAME_PARAM="name";
     private final Logger logger = LoggerFactory.getLogger(HelloServlet.class);
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-      logger.info("Request got");
+      logger.info("got Request with param"+ req.getParameterMap());
+      var parameter= Optional.ofNullable(req.getParameter(NAME_PARAM)).orElse("World");
         resp.setContentType("text/plain;charset=UTF-8");
-        resp.getWriter().write("Cześć moja zgubo!");
+        resp.getWriter().write("Cześć "+parameter);
 
     }
 }
